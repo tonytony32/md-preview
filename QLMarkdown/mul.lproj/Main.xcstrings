@@ -125,13 +125,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "QLMarkdown"
+            "value" : "MD Preview"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QLMarkdown"
+            "value" : "MD Preview"
           }
         }
       },
@@ -284,19 +284,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Quit QLMarkdown"
+            "value" : "Quit MD Preview"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salir de QLMarkdown"
+            "value" : "Salir de MD Preview"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esci da QLMarkdown"
+            "value" : "Esci da MD Preview"
           }
         }
       }
@@ -314,7 +314,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Info de QLMarkdown"
+            "value" : "Info de MD Preview"
           }
         },
         "it" : {
@@ -332,19 +332,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "About QLMarkdown"
+            "value" : "About MD Preview"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acerca de QLMarkdown"
+            "value" : "Acerca de MD Preview"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Informazioni su QLMarkdown"
+            "value" : "Informazioni su MD Preview"
           }
         }
       }
@@ -1644,19 +1644,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "QLMarkdown Help"
+            "value" : "MD Preview Help"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayuda de QLMarkdown"
+            "value" : "Ayuda de MD Preview"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guida di QLMarkdown"
+            "value" : "Guida di MD Preview"
           }
         }
       }
@@ -2164,7 +2164,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "QLMarkdown"
+            "value" : "MD Preview"
           }
         }
       },
@@ -2957,7 +2957,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Hide QLMarkdown"
+            "value" : "Hide MD Preview"
           }
         }
       },
@@ -3413,7 +3413,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "QLMarkdown"
+            "value" : "MD Preview"
           }
         }
       },
@@ -3967,7 +3967,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "QLMarkdown"
+            "value" : "MD Preview"
           }
         }
       },

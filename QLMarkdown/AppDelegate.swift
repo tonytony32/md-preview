@@ -110,19 +110,22 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let hostBundle = Bundle.main
         let applicationBundle = hostBundle;
         
-        self.userDriver = SPUStandardUserDriver(hostBundle: hostBundle, delegate: nil)
-        self.updater = SPUUpdater(hostBundle: hostBundle, applicationBundle: applicationBundle, userDriver: self.userDriver!, delegate: nil)
+        // No update feed in this fork: start Sparkle only when one is configured.
+        if Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil {
+            self.userDriver = SPUStandardUserDriver(hostBundle: hostBundle, delegate: nil)
+            self.updater = SPUUpdater(hostBundle: hostBundle, applicationBundle: applicationBundle, userDriver: self.userDriver!, delegate: nil)
         
-        do {
-            try self.updater!.start()
-        } catch {
-            print("Failed to start updater with error: \(error)")
+            do {
+                try self.updater!.start()
+            } catch {
+                print("Failed to start updater with error: \(error)")
             
-            let alert = NSAlert()
-            alert.messageText = NSLocalizedString("Updater Error", comment: "autoupdate message error")
-            alert.informativeText = NSLocalizedString("The Updater failed to start. For detailed error information, check the Console.app log.", comment: "")
-            alert.addButton(withTitle: NSLocalizedString("Close", comment: "Close button")).keyEquivalent = "\u{1b}"
-            alert.runModal()
+                let alert = NSAlert()
+                alert.messageText = NSLocalizedString("Updater Error", comment: "autoupdate message error")
+                alert.informativeText = NSLocalizedString("The Updater failed to start. For detailed error information, check the Console.app log.", comment: "")
+                alert.addButton(withTitle: NSLocalizedString("Close", comment: "Close button")).keyEquivalent = "\u{1b}"
+                alert.runModal()
+            }
         }
         
         Settings.shared.installDependencies(override: .onlyOlder)

@@ -1307,7 +1307,7 @@ document.addEventListener('scroll', function(e) {
         
         alert.alertStyle = .warning
         alert.showsSuppressionButton = true
-        alert.messageText = NSLocalizedString("QLMarkdown Preferences", comment: "")
+        alert.messageText = NSLocalizedString("MD Preview Preferences", comment: "")
         alert.informativeText = NSLocalizedString("This application is not intended to be a Markdown editor, but the interface for customising the Quick Look preview.", comment: "")
         alert.suppressionButton?.title = NSLocalizedString("Do not show this warning again", comment: "")
         
