@@ -290,11 +290,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         updater?.updateCheckInterval = TimeInterval(sender.tag)
     }
     
-    @IBAction func buyMeACoffee(_ sender: Any?) {
-        let url = URL(string: "https://www.buymeacoffee.com/sbarex")!
-        NSWorkspace.shared.open(url)
-    }
-    
     @IBAction func printPreview(_ sender: Any?) {
         guard let controller = NSApplication.shared.windows.first(where: {$0.windowController?.contentViewController is ViewController })?.windowController?.contentViewController as? ViewController else {
             return

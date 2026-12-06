@@ -563,20 +563,10 @@ struct QLMarkdownCLI: ParsableCommand {
             }
         }
 
-        var show_stats = false
         var n = 0
         defer {
             if verbose {
                 print(n != 1 ? "Processed \(n) files." : "Processed 1 file.")
-            }
-            
-            if show_stats {
-                print("""
-    *** *** *** *** *** ***
-    Thanks to this tool you have converted over \(Settings.renderStats) files.
-    If you find it useful and you have the possibility, consider buying me a coffee! (https://buymeacoffee.com/sbarex)
-    *** *** *** *** *** ***
-    """)
             }
         }
         
@@ -595,11 +585,6 @@ struct QLMarkdownCLI: ParsableCommand {
                 
                 let text = try settings.render(file: markdown_url, baseDir: markdown_url.deletingLastPathComponent().path)
                 let html = settings.getCompleteHTML(title: url.lastPathComponent, body: text)
-                
-                Settings.renderStats += 1
-                if !show_stats && Settings.renderStats > 0 && Settings.renderStats % 100 == 0 {
-                    show_stats = true
-                }
                 
                 var output: URL?
                 if let dest {

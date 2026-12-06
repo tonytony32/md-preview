@@ -222,7 +222,6 @@ class Settings: Codable {
             title += "QLMarkdown</a><br />\nDeveloped by SBAREX"
         }
         title += " with <span style='font-style: normal'>❤️</span>."
-        title += "<br />\nIf you like this app, <a href='https://www.buymeacoffee.com/sbarex'><strong>buy me a coffee</strong></a>!"
         return title
     }
     
@@ -248,22 +247,6 @@ class Settings: Codable {
         }
         title += "\n\n-->\n"
         return title
-    }
-    
-    /**
-     * Returns the number of rendered files.
-     *
-     * Each target has its own counter.
-     **/
-    static var renderStats: Int {
-        get {
-            return UserDefaults.standard.integer(forKey: "ql-markdown-render-count");
-        }
-        set {
-            // print("Rendered \(newValue) files.")
-            UserDefaults.standard.setValue(newValue, forKey: "ql-markdown-render-count")
-            UserDefaults.standard.synchronize();
-        }
     }
     
     /**

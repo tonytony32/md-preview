@@ -48,38 +48,9 @@ class PreviewProvider: QLPreviewProvider, QLPreviewingController {
         )
 
         let settings = Settings.shared
-        Settings.renderStats += 1
 
         let markdown_url = Settings.getMarkdownFile(from: url)
-        var text = try settings.render(file: markdown_url, baseDir: markdown_url.deletingLastPathComponent().path)
-        
-        if Settings.renderStats > 0 && Settings.renderStats % 100 == 0 {
-            let icon: String
-            if let url = Bundle.main.url(forResource: "icon", withExtension: "png"), let data = try? Data(contentsOf: url) {
-                icon = data.base64EncodedString()
-            } else {
-                icon = ""
-            }
-            
-            let stats = String.localizedStringWithFormat(NSLocalizedString("Thanks to this application you have viewed over <b>%d files</b>.", comment: "Quick Look about stats"), Settings.renderStats)
-            let donation = NSLocalizedString("If you find it useful and you have the possibility, consider <a href=\"https://buymeacoffee.com/sbarex\"><b>buying me a coffee!</b></a>", comment: "Quick Look about donation link")
-            let credit = String.localizedStringWithFormat(NSLocalizedString("Developed by SBAREX with ❤️ | <a href=\"%@\">%@</a>", comment: "Quick Look about developer credit"), "https://github.com/sbarex/QLMarkdown", "https://github.com/sbarex/QLMarkdown")
-            
-            let msg =
-                """
-                        <div id="container" style="font-size: 1.5rem">
-                            <h1><img src="data:image/png;base64,\(icon)" width="75" height="75" alt="logo" id="logo" /> QLMarkdown</h1>
-                            <p>\(stats)</p>
-                            <p>\(donation)</p>
-                            <br />
-                            <hr size="1" />
-                            <p class="small">\(credit)</p>
-                            </p>
-                        </div>
-                """
-
-            text += msg
-        }
+        let text = try settings.render(file: markdown_url, baseDir: markdown_url.deletingLastPathComponent().path)
 
         let html = settings.getCompleteHTML(title: url.lastPathComponent, body: text)
 
