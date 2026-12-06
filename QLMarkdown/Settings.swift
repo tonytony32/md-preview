@@ -122,7 +122,22 @@ class Settings: Codable {
     // MARK: - Static properties and methods
     
     /// Shared App Groups name.
-    static let appGroup = "group.software.trypwood.mdpreview"
+    /// On macOS a group prefixed with the team identifier needs no registration,
+    /// so the team is read from the code signature instead of being hardcoded.
+    static let appGroup: String = {
+        let name = "software.trypwood.mdpreview"
+        var code: SecCode?
+        var staticCode: SecStaticCode?
+        var info: CFDictionary?
+        guard SecCodeCopySelf([], &code) == errSecSuccess, let code,
+              SecCodeCopyStaticCode(code, [], &staticCode) == errSecSuccess, let staticCode,
+              SecCodeCopySigningInformation(staticCode, SecCSFlags(rawValue: kSecCSSigningInformation), &info) == errSecSuccess,
+              let team = (info as? [String: Any])?[kSecCodeInfoTeamIdentifier as String] as? String
+        else {
+            return name
+        }
+        return team + "." + name
+    }()
     
     /// Shared instance of the Settings.
     static let shared = {
