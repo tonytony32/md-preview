@@ -1,14 +1,10 @@
-[![counter](https://img.shields.io/github/downloads/sbarex/qlmarkdown/latest/total)](https://github.com/sbarex/QLMarkdown/releases) [![counter](https://img.shields.io/github/downloads/sbarex/qlmarkdown/total)](https://github.com/sbarex/QLMarkdown/releases)
-
-[![buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy+me+a+coffee&emoji=&slug=sbarex&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff")](https://www.buymeacoffee.com/sbarex)
-
 <p align="center">
-  <img src="assets/img/icon.png" width="150" alt="logo" />
+  <img src="assets/img/mdpreview_icon.png" width="150" alt="MD Preview icon" />
 </p>
 
-# QLMarkdown
+# MD Preview
 
-QLMarkdown is a Mac OS application that provides:
+MD Preview is a macOS application that provides:
 - a Quick Look extension for viewing Markdown files
 - an experimental Shortcut extension for converting Markdown files to HTML
 - a command-line executable for converting Markdown files to HTML
@@ -18,15 +14,14 @@ QLMarkdown is a Mac OS application that provides:
 >
 > **Please note that this software is provided "as is", without any warranty of any kind.**
 
-If you like this application and find it useful, [__buy me a coffee__](https://www.buymeacoffee.com/sbarex)!
+MD Preview is a fork of [QLMarkdown](https://github.com/sbarex/QLMarkdown). Compared to the original:
+- no usage counter and no periodic reminder in the previews
+- no donation buttons or links
+- no automatic updater
+- its own name, icon and bundle identifiers.
 
 The Quick Look extension can also preview rmarkdown files (`.rmd`, _without_ evaluating `r` code), MDX files (`.mdx`, _without_ JSX rendering), Cursor Rulers (`.mdc`), Quarto files (`.qmd`), Api Blueprint files (`.apib`) and textbundle packages. Also `.mermaid` files are rendered wrapped inside a mermaid fenced block (the mermaid extension must be enabled).
 
-You can download the last compiled release from [this link](https://github.com/sbarex/QLMarkdown/releases). 
-
-  - [Screenshots](#screenshots)
-    - [Quick Look preview](#quick-look-preview)
-    - [Shortcut Command preview](#shortcut-command-preview)
   - [Installation](#installation)
   - [Uninstall](#uninstall)
   - [Markdown processing](#markdown-processing)
@@ -46,45 +41,27 @@ You can download the last compiled release from [this link](https://github.com/s
   - [Shortcut Commands](#shortcut-commands)
   - [Build from source](#build-from-source)
     - [Dependency](#dependency)
+    - [Keeping up with the original](#keeping-up-with-the-original)
   - [FAQ](#faq)
   - [Note about security](#note-about-security)
-  - [Note about the developer](#note-about-the-developer)
-
-
-## Screenshots
-
-
-### Quick Look preview
-
-![quick look interface](./assets/img/preview_quicklook.png)
-
-
-### Shortcut Command preview
-
-![shortcut interface](./assets/img/preview_shortcut.png)
+  - [Credits and license](#credits-and-license)
 
 
 ## Installation
 
-You can download the last compiled release from [this link](https://github.com/sbarex/QLMarkdown/releases) or you can install with [Homebrew](https://brew.sh/):   
-
-```shell
-brew install --cask qlmarkdown
-```
-
-_The precompiled app is notarized and signed_.
+There are no precompiled releases. [Build the app from source](#build-from-source) and copy `MD Preview.app` to the Applications folder.
 
 **You must launch the application at least once**. In this way the Quick Look extension will be discovered by the system and some shared files are installed for the Shortcut extension. 
 After the first execution, the Quick Look extension will be available (and enabled) among those present in the System preferences/Extensions. You can check using the button "Open System Settings > … > Quick Look panel…" on the main App.
 
-The application store some support files on `~/Library/Group Containers/group.org.sbarex.qlmarkdown`.
+The application stores some support files in `~/Library/Group Containers/<TEAM_ID>.software.trypwood.mdpreview`, where `<TEAM_ID>` is the team identifier the app was signed with.
 **Please note that the contents of the `highlight` and `js` subfolders may be overwritten by the App.**
 
 
 ## Uninstall
 
 To uninstall the application, simply drag it to the trash.
-Support files can be deleted by removing the folder `~/Library/Group Containers/group.org.sbarex.qlmarkdown`.
+Support files can be deleted by removing the folder `~/Library/Group Containers/<TEAM_ID>.software.trypwood.mdpreview`.
 
 
 ## Markdown processing
@@ -123,8 +100,6 @@ Syntax highlighting uses a different library, so the formatting, colors scheme, 
 Launching the application, you can configure the options, enable the desired extensions and set the theme for formatting the Quick Look preview of Markdown files.
 
 > To make the settings effective you need to save them (`cmd-s` or menu `File` > `Save settings`) or enable the autosave option.
-
-![main interface](./assets/img/main_interface.png)
 
 The window interface has an inline editor to test the settings with a markdown file. You can open a custom markdown file and export the edited source code.
 
@@ -169,7 +144,7 @@ It is possibile to set a custom base font size. This size (in points) will be us
 |No soft break|Render `softbreak` elements as spaces. Has no visual effect on HTML formatting.|
 |Inline HTML (unsafe)|Render raw HTML and unsafe links (`javascript:`, `vbscript:`,  `file:` and `data:`, except for `image/png`, `image/gif`,  `image/jpeg`, or `image/webp` mime types) present in the Markdown file. By default, HTML tags are stripped and unsafe links are replaced by empty strings. _This option is required for preview SVG images_.|
 |Validate UTF|Validate UTF-8 in the input before parsing, replacing illegal sequences with the standard replacement character (U+FFFD &#xFFFD;).|
-|Show about info|Insert a footer with info about the QLMarkdown app.|
+|Show about info|Insert a footer with info about the app.|
 |Show debug info|Insert in the output some debug information.|
 |Render as source code|Show the plain text file (raw version) instead of the formatted output. Syntax highlighting remains.|
 
@@ -236,8 +211,6 @@ Inline math expressions are delimited with a dollar symbol `$`. Block expression
 Alternatively, you can use the ` ```math ` code block syntax to display a math expression as a block.
 
 The [MathJax](https://www.mathjax.org/) library is loaded if the markdown code contains ` ```math ` code blocks or one or more dollar sign.
-
-![shortcut interface](./assets/img/mathjax_menu.png)
 
 
 #### Mermaid diagrams
@@ -309,19 +282,16 @@ When the `table` extension is enabled, the header is rendered as a table, otherw
 
 A `qlmarkdown_cli` command line interface (CLI) is available to perform batch conversion of markdown files.
 
-The tool is located inside the `QLMarkdown.app/Contents/Resources` folder (and should not be moved outside). 
+The tool is located inside the `MD Preview.app/Contents/Resources` folder (and should not be moved outside). 
 
-You can create a symbolic link into `usr/local/bin` from the `QLMarkdown` menu, or manually from the Terminal app:
+You can create a symbolic link into `usr/local/bin` from the `MD Preview` menu, or manually from the Terminal app:
 
 ```sh
-ln -s /Applications/QLMarkdown.app/Contents/Resources/qlmarkdown_cli /usr/local/bin/qlmarkdown_cli
+ln -s "/Applications/MD Preview.app/Contents/Resources/qlmarkdown_cli" /usr/local/bin/qlmarkdown_cli
 ```
 
 ```
 OVERVIEW: Command line tool to convert markdown files to html.
-
-Developed by SBAREX 2020 - 2026.
-https://github.com/sbarex/QLMarkdown
 
 USAGE: ql-markdown-cli [<options>] [<files> ...]
 
@@ -391,7 +361,7 @@ OPTIONS:
                           The destination file is always overwritten. If this argument is not provided, the output will be printed to the stdout.
                           To handle multiple files at time you need to pass the -o argument with a destination folder.
   -v, --verbose           Verbose mode. Valid only with the -o option.
-  --app <path>            Path of the main QLMarkdown.app application.
+  --app <path>            Path of the main application.
   --show-settings         Show the customized settings and exit.
   --version               Show the version.
   -h, --help              Show help information.
@@ -410,14 +380,22 @@ The application provides two experimental commands for the `Shortcuts` Applicati
 - `Markdown format`: format a markdown file and output the converted html code. 
 - `Markdown convert`: format a markdown file and save the converted html code to a file.
 
-![shortcut interface](./assets/img/preview_shortcut.png)
-
 
 ## Build from source
 
 When you clone this repository, remember to fetch also the submodule with `git submodule update --init`.
 
-Some libraries (`Sparkle`, `Yams` and `SwiftSoup`) are handled by the Swift Package Manager. In case of problems it might be useful to reset the cache with the command from the menu `File/Packages/Reset Package Caches`.
+Some libraries (`Sparkle`, `Yams` and `SwiftSoup`) are handled by the Swift Package Manager. `Sparkle` is still linked but the updater is never started. In case of problems it might be useful to reset the cache with the command from the menu `File/Packages/Reset Package Caches`.
+
+The repository must be cloned into a path without spaces, otherwise the build of the dependencies fails.
+
+The project has no development team set. To build a signed app from the Terminal, pass your own team identifier:
+
+```sh
+xcodebuild -project QLMarkdown.xcodeproj -scheme QLMarkdown -configuration Release -derivedDataPath DerivedData DEVELOPMENT_TEAM=<TEAM_ID> CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Development" PROVISIONING_PROFILE_SPECIFIER="" build
+```
+
+The app is created in `DerivedData/Build/Products/Release/MD Preview.app`.
 
 
 ### Dependency
@@ -437,6 +415,19 @@ brew install autoconf automake libtool
 The compilation of `cmark-gfm` require `cmake` (`brew install cmake`). 
 
 
+### Keeping up with the original
+
+Changes of the original project are not merged automatically. To review them:
+
+```sh
+git remote add upstream https://github.com/sbarex/QLMarkdown.git
+git fetch upstream
+git log main..upstream/main --oneline
+```
+
+Then merge or cherry-pick what is wanted.
+
+
 ## Note about security
 
 **This application does not collect any information about your system or the files it processes.**
@@ -454,14 +445,12 @@ The generated HTML code has a Content Security Policy (CSP) that prevent to exec
 > Q: The Quick Look preview do not works
 There could be many reasons why the preview isn't working.
 
-First, check that QLMarkdown is enabled in `System Settings` > `General` > `Login Items & Extensions` > `Quick Look`.
-
-![System Settings / General / Login Items & Extensions / Quick Look screenshot](./assets/img/system_setings1.png)
+First, check that MD Preview is enabled in `System Settings` > `General` > `Login Items & Extensions` > `Quick Look`.
 
 If the application doesn't appear in the list, try dragging it to the Trash, then briefly dragging it back to the Applications folder and launching it. This may force the extension to be automatically recognized.
 
-If the QLMarkdown Quick Look Extension is present (and checked) in the list but the `.md` files are not displayed it is probably due to other applications that have registered support for that type of file. 
-From the `System Settings` > `General` > `Login Items & Extensions` > `Quick Look`, try disabling all Quick Look extensions except QLMarkdown and see if the preview works. If so, re-enable the Quick Look extensions of the other applications one at a time until you find the one causing the conflict.
+If the MD Preview Quick Look Extension is present (and checked) in the list but the `.md` files are not displayed it is probably due to other applications that have registered support for that type of file. 
+From the `System Settings` > `General` > `Login Items & Extensions` > `Quick Look`, try disabling all Quick Look extensions except MD Preview and see if the preview works. If so, re-enable the Quick Look extensions of the other applications one at a time until you find the one causing the conflict.
 
 You can open the System settings panel with the button on the main app. 
 
@@ -470,7 +459,7 @@ If it still doesn't work, it might be because of how other applications have red
 In the Terminal try the following command:
 
 ```shell
-touch /tmp/qlmarkdown.md && mdls -name kMDItemContentType /tmp/qlmarkdown.md && rm /tmp/qlmarkdown.md
+touch /tmp/mdpreview.md && mdls -name kMDItemContentType /tmp/mdpreview.md && rm /tmp/mdpreview.md
 ```
 
 The output is the UTI associated with the `.md` file.
@@ -492,24 +481,17 @@ This application handle these UTIs:
 - `dyn.ah62d4rv4ge80c6dmqk` (dynamic UTI for unassociated .apib files)
 - `dyn.ah62d4rv4ge8043pwrzu0w3a` (dynamic UTI for unassociated .mermaid files)
 
-**Please inform me of any other UTI associated to `.md` files.**
-
 ---
 
-> Q: QLMarkdown doesn't appear in the list of applications that can open a Markdown file (for example, from the `Open With…` menu)
+> Q: MD Preview doesn't appear in the list of applications that can open a Markdown file (for example, from the `Open With…` menu)
 
-> Q: Double-clicking the file doesn't open QLMarkdown
+> Q: Double-clicking the file doesn't open MD Preview
 
-This is a desired behaviour. QLMarkdown is not intended to be used as a standalone markdown file editor or viewer.
+This is a desired behaviour. MD Preview is not intended to be used as a standalone markdown file editor or viewer.
 
 
-## Note about the developer
+## Credits and license
 
-I am not primarily an application developer. There may be possible bugs in the code, be patient.
-Also, I am not a native English speaker :sweat_smile:. 
+MD Preview is a fork of [QLMarkdown](https://github.com/sbarex/QLMarkdown) by sbarex. The CSS style of the predefined theme is by [setanarut](https://github.com/setanarut).
 
-Thanks to [setanarut](https://github.com/setanarut) for the app icon and the CSS style.
-
-**This application was developed for pleasure :heart:.**
-
-If you find this application useful, [__buy me a coffee!__](https://www.buymeacoffee.com/sbarex)
+The code is released under the GPL-3 license, like the original. See [LICENSE.txt](LICENSE.txt).
