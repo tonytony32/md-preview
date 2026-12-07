@@ -101,23 +101,6 @@
         }
       }
     },
-    "Developed by SBAREX with ❤️ | <a href=\"%@\">%@</a>" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desarrollado por SBAREX con ❤️ | <a href=\"%@\">%@</a>"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sviluppato da SBAREX con ❤️ | <a href=\"%@\">%@</a>"
-          }
-        }
-      }
-    },
     "Diagram extension" : {
       "comment" : "Convert Mermaid code in to html diagrams.",
       "extractionState" : "manual",
@@ -363,23 +346,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Generazione del codice HTML"
-          }
-        }
-      }
-    },
-    "If you find it useful and you have the possibility, consider <a href=\"https://buymeacoffee.com/sbarex\"><b>buying me a coffee!</b></a>" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si te gusta esta app, <a href='https://www.buymeacoffee.com/sbarex'><strong>invítame a un café</strong></a>!"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se trovi utile questa applicazione e ne hai la possibilità, valuta di <a href=\"https://buymeacoffee.com/sbarex\"><b>buying me a coffee!</b></a>"
           }
         }
       }

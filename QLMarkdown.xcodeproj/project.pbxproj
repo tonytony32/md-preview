@@ -2033,7 +2033,7 @@
 				);
 				INFOPLIST_FILE = "Shortcut Extension/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Shortcut Extension";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Developed by SBAREX 2020 - 2026.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Based on QLMarkdown. GPL-3 license.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@loader_path/../Frameworks",
 					"@loader_path/../../../../Frameworks",
@@ -2098,7 +2098,7 @@
 				);
 				INFOPLIST_FILE = "Shortcut Extension/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Shortcut Extension";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Developed by SBAREX 2020 - 2026.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Based on QLMarkdown. GPL-3 license.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@loader_path/../Frameworks",
 					"@loader_path/../../../../Frameworks",

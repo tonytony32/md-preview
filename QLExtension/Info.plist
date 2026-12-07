@@ -57,6 +57,6 @@
 		<string>$(PRODUCT_MODULE_NAME).PreviewProvider</string>
 	</dict>
 	<key>NSHumanReadableCopyright</key>
-	<string>Developed by SBAREX 2020 - 2026.</string>
+	<string>Based on QLMarkdown. GPL-3 license.</string>
 </dict>
 </plist>

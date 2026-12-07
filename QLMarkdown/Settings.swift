@@ -219,24 +219,13 @@ class Settings: Codable {
      * Informative message.
      */
     static var aboutInfo: String {
-        var title: String = "<a href='https://github.com/sbarex/QLMarkdown'>";
-        if let info = Bundle.main.infoDictionary {
-            title += (info["CFBundleExecutable"] as? String ?? "QLMarkdown") + "</a>"
-            if let version = info["CFBundleShortVersionString"] as? String,
-                let build = info["CFBundleVersion"] as? String {
-                title += ", version \(version) (\(build))."
-            }
-            title += "<br />\n"
-            if let copy = info["NSHumanReadableCopyright"] as? String {
-                title += copy.trimmingCharacters(in: CharacterSet(charactersIn: ". "))
-            } else {
-                title += "Developed by SBAREX"
-            }
-            
-        } else {
-            title += "QLMarkdown</a><br />\nDeveloped by SBAREX"
+        var title: String = "<a href='https://github.com/tonytony32/md-preview'>MD Preview</a>"
+        if let info = Bundle.main.infoDictionary,
+           let version = info["CFBundleShortVersionString"] as? String,
+           let build = info["CFBundleVersion"] as? String {
+            title += ", version \(version) (\(build))"
         }
-        title += " with <span style='font-style: normal'>❤️</span>."
+        title += "."
         return title
     }
     
@@ -244,23 +233,13 @@ class Settings: Codable {
      * Informative hidden message.
      */
     static var aboutComment: String {
-        var title: String = "<!--\n\nFile generated with QLMarkdown [https://github.com/sbarex/QLMarkdown] - ";
-        if let info = Bundle.main.infoDictionary {
-            title += (info["CFBundleExecutable"] as? String ?? "QLMarkdown")
-            if let version = info["CFBundleShortVersionString"] as? String,
-                let build = info["CFBundleVersion"] as? String {
-                title += ", version \(version) (\(build))"
-            }
-            title += ".\n"
-            if let copy = info["NSHumanReadableCopyright"] as? String {
-                title += copy.trimmingCharacters(in: CharacterSet(charactersIn: ". ")) + " with ❤️"
-            } else {
-                title += "Developed by SBAREX with ❤️"
-            }
-        } else {
-            title += "\nDeveloped by SBAREX with love"
+        var title: String = "<!--\n\nFile generated with MD Preview [https://github.com/tonytony32/md-preview]"
+        if let info = Bundle.main.infoDictionary,
+           let version = info["CFBundleShortVersionString"] as? String,
+           let build = info["CFBundleVersion"] as? String {
+            title += ", version \(version) (\(build))"
         }
-        title += "\n\n-->\n"
+        title += ".\n\n-->\n"
         return title
     }
     

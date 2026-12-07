@@ -20,7 +20,7 @@ class AboutViewController: NSViewController {
             let version = info["CFBundleShortVersionString"] as? String ?? ""
             let build = info["CFBundleVersion"] as? String ?? ""
                 
-            titleField.stringValue = info["CFBundleExecutable"] as? String ?? "QLMarkdown"
+            titleField.stringValue = "MD Preview"
             versionField.stringValue = String.localizedStringWithFormat(NSLocalizedString("Version %@", comment: "Version number"), "\(version) (\(build))")
             copyrightField.stringValue = info["NSHumanReadableCopyright"] as? String ?? ""
         } else {
@@ -32,7 +32,7 @@ class AboutViewController: NSViewController {
         let bg_color = NSColor.textBackgroundColor.css() ?? "#ffffff"
         var s = "<div style='font-family: -apple-system; text-align: center; color: \(fg_color); background-color: \(bg_color)'>"
         
-        s += "<b>\(NSLocalizedString("Developer", comment: ""))</b><br /><a href='https://github.com/sbarex/'>sbarex</a><br /><a href='https://github.com/sbarex/QLMarkdown'>https://github.com/sbarex/QLMarkdown</a><br /><br />"
+        s += "<a href='https://github.com/tonytony32/md-preview'>https://github.com/tonytony32/md-preview</a><br />Based on <a href='https://github.com/sbarex/QLMarkdown'>QLMarkdown</a>.<br /><br />"
         
         s += "<b>\(NSLocalizedString("Libraries", comment: ""))</b><br />"
         s += "cmark-gfm version \(String(cString: cmark_version_string())) (\(cmark_version())) (<a href=\"https://github.com/github/cmark-gfm\">https://github.com/github/cmark-gfm</a>)<br />\n"
