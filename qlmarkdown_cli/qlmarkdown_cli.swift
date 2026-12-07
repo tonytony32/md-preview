@@ -225,8 +225,7 @@ struct QLMarkdownCLI: ParsableCommand {
     }
     
     static var configuration = CommandConfiguration(
-        abstract: "Command line tool to convert markdown files to html.",
-        discussion: "Developed by SBAREX 2020 - 2026.\nhttps://github.com/sbarex/QLMarkdown"
+        abstract: "Command line tool to convert markdown files to html."
     )
     
     @Flag var help: Bool = false
